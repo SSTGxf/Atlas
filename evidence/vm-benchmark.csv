@@ -1,0 +1,20 @@
+# VM benchmark, AMD EPYC 9D25 host 4 vCPU, not 3800X
+{"vendor":"AuthenticAMD","brand":"AMD EPYC 9D25 126-Core Processor","logical":4,"physical_est":2,"l1d":49152,"l2":1048576,"l3":268435456,"cache_line":64,"avx2":1,"fma":1,"sse42":1}
+dispatch=avx2+fma
+theoretical_fp32_8c_4.45ghz=1139.2 GFLOPS
+theoretical_fp64_8c_4.45ghz=569.6 GFLOPS
+gemm 1x1x1 maxerr=9.8075e-09
+gemm 3x5x7 maxerr=9.61302e-08
+gemm 64x64x64 maxerr=2.97861e-06
+gemm 65x33x17 maxerr=7.80299e-07
+gemm 128x96x80 maxerr=3.1862e-06
+VALIDATE PASS dispatch=avx2+fma
+name,n,threads,seconds,gflops,error
+gemm_f32,512,4,0.00209034,128.417,3.85482e-07
+gemm_f64,512,4,0.00718553,37.3578,1.77636e-15
+name,n,threads,seconds,gflops,error
+gemm_f32,1024,4,0.0168705,127.292,4.27436e-06
+gemm_f64,1024,4,0.104593,20.5318,7.10543e-15
+name,n,threads,seconds,gflops,error
+gemm_f32,1024,1,0.049604,43.2925,4.27436e-06
+gemm_f64,1024,1,0.161066,13.333,7.10543e-15

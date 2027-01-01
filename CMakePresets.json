@@ -1,0 +1,4 @@
+{"version":3,"configurePresets":[
+ {"name":"windows-release","generator":"Ninja","binaryDir":"build/windows-release","cacheVariables":{"CMAKE_BUILD_TYPE":"Release"}},
+ {"name":"linux-release","generator":"Ninja","binaryDir":"build/linux-release","cacheVariables":{"CMAKE_BUILD_TYPE":"Release"}},
+ {"name":"linux-debug","generator":"Ninja","binaryDir":"build/linux-debug","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug"}}]}
