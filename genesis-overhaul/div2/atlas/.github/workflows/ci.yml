@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release -j
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Validate
+        shell: bash
+        run: |
+          BIN=build/atlas; [ -f build/Release/atlas.exe ] && BIN=build/Release/atlas.exe
+          "$BIN" info; "$BIN" validate; "$BIN" benchmark 256 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-${{ matrix.os }}
+          path: |
+            build/atlas*
+            build/Release/atlas.exe
+          if-no-files-found: ignore
